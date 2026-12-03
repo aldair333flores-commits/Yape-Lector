@@ -29,5 +29,3 @@ CORRECCION DE ESTADO DEL PERMISO
 La pantalla principal vuelve a consultar Settings.Secure.enabled_notification_listeners
 cada vez que la actividad regresa a primer plano (onResume). Compara el componente
 YapeNotificationListener exacto y actualiza el texto y el botón según el permiso real.
-
-IMPORTANTE: Este workflow compila directamente los archivos de este proyecto. No descomprime ni usa un ZIP antiguo, para evitar generar un APK sin el logo ni la corrección de permisos. La versión se incrementó a 1.1 (versionCode 2).
