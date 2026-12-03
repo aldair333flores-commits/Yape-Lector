@@ -1,3 +1,4 @@
+
 name: Build Yape Lector APK
 
 "on":
@@ -11,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
-        uses: android-actions/setup-android@v3
+        uses: actions/checkout@v4
 
       - name: Descomprimir proyecto
         run: unzip -o YapeLector-Listo-para-GitHub.zip -d .
@@ -22,10 +23,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Configurar Android
-        uses: android-actions/setup-android@v3
-
-      - name: Compilar
+      - name: Compilar APK
         run: gradle assembleDebug
 
       - name: Guardar APK
@@ -33,4 +31,3 @@ jobs:
         with:
           name: Yape-Lector-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          
