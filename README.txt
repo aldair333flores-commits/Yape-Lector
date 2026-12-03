@@ -24,3 +24,8 @@ FUNCIONAMIENTO Y LIMITACIONES
 - El formato de las notificaciones puede cambiar; debe probarse con pagos reales.
 - La lectura con pantalla apagada depende de los permisos y de las restricciones de Android/Xiaomi.
 - El APK de depuración generado por GitHub Actions no está firmado para distribución comercial, pero puede instalarse para pruebas.
+
+CORRECCION DE ESTADO DEL PERMISO
+La pantalla principal vuelve a consultar Settings.Secure.enabled_notification_listeners
+cada vez que la actividad regresa a primer plano (onResume). Compara el componente
+YapeNotificationListener exacto y actualiza el texto y el botón según el permiso real.
