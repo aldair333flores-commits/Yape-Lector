@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: android-actions/setup-android@v3
 
       - name: Descomprimir proyecto
         run: unzip -o YapeLector-Listo-para-GitHub.zip -d .
