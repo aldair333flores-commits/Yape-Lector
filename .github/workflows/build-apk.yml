@@ -15,6 +15,9 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
+      - name: Descomprimir proyecto
+        run: unzip -o "Yape-Lector-Fuente-Corregido.zip"
+
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
