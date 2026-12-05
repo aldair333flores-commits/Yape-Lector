@@ -1,7 +1,7 @@
 
 name: Build Yape Lector APK
 
-"on":
+on:
   workflow_dispatch:
   push:
     branches:
@@ -17,6 +17,7 @@ jobs:
 
       - name: Descomprimir proyecto
         run: unzip -o YapeLector-5.0-Fuente.zip -d .
+
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
@@ -25,8 +26,6 @@ jobs:
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
 
       - name: Compilar APK
         run: cd YapeLector-5.0 && gradle assembleDebug
@@ -36,8 +35,9 @@ jobs:
         with:
           name: Yape-Lector-APK
           path: YapeLector-5.0/app/build/outputs/apk/debug/app-debug.apk
-      - name: Guardar copia del proyecto descomprimido
+
+      - name: Guardar código fuente
         uses: actions/upload-artifact@v4
         with:
           name: Codigo-Fuente-Yape
-                path: YapeLector-5.0/
+          path: YapeLector-5.0/
