@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Descomprimir proyecto
-        run: unzip YapeLector-5.9-Fuente.zip
+        run: unzip YapeLector-5.11-Fuente.zip
 
       - name: Configurar Java
         uses: actions/setup-java@v4
